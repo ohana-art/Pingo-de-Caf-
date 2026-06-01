@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pingo de Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --coffee-dark: #2C1810;
+            --coffee-medium: #6F4E37;
+            --coffee-light: #A67B5B;
+            --cream: #F5E6D3;
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--coffee-dark);
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo::before {
+            content: '☕';
+            font-size: 2rem;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        @keyframes steam {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-8px) scale(1.1); opacity: 0.7; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(44,24,16,0.85), rgba(111,78,55,0.8)), 
+                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201,162,39,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: floatGrid 20s linear infinite;
+        }
+
+        @keyframes floatGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--white);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 45px;
+            background: var(--gold);
+            color: var(--coffee-dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            box-shadow: 0 10px 30px rgba(201,162,39,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201,162,39,0.5);
+            background: var(--gold-light);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== FLOATING BEANS ========== */
+        .floating-beans {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bean {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: var(--coffee-medium);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.3;
+            animation: floatBean linear infinite;
+        }
+
+        .bean:nth-child(1) { left: 10%; animation-duration: 15s; animation-delay: 0s; }
+        .bean:nth-child(2) { left: 30%; animation-duration: 18s; animation-delay: 2s; width: 15px; height: 22px; }
+        .bean:nth-child(3) { left: 50%; animation-duration: 12s; animation-delay: 4s; width: 25px; height: 35px; }
+        .bean:nth-child(4) { left: 70%; animation-duration: 20s; animation-delay: 1s; width: 18px; height: 28px; }
+        .bean:nth-child(5) { left: 90%; animation-duration: 16s; animation-delay: 3s; width: 22px; height: 32px; }
+
+        @keyframes floatBean {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== SECTIONS COMMON ========== */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--coffee-dark);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .section-title:hover::after {
+            width: 120px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--coffee-medium);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(44,24,16,0.2);
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .about-image.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+
+        .about-image:hover::before {
+            top: -10px;
+            left: -10px;
+        }
+
+        .about-text {
+            transform: translateX(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .about-text.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--coffee-dark);
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: var(--coffee-medium);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--coffee-medium);
+        }
+
+        /* ========== MENU ========== */
+        .menu {
+            background: linear-gradient(180deg, var(--cream) 0%, #E8D5C4 100%);
+        }
+
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(44,24,16,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .menu-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 60px rgba(44,24,16,0.2);
+        }
+
+        .menu-card-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.15);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--coffee-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(5deg);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .menu-card-badge {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .menu-card-content {
+            padding: 25px;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--coffee-dark);
+        }
+
+        .menu-card-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .menu-card-desc {
+            color: var(--coffee-medium);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========== GALLERY ========== */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(44,24,16,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay span {
+            transform: translateY(0);
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-medium));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials .section-title,
+        .testimonials .section-subtitle {
+            color: var(--cream);
+        }
+
+        .testimonials .section-title::after {
+            background: var(--gold);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            transition: all 0.6s ease;
+            transform: translateX(50px);
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            position: relative;
+            transform: translateX(0);
+        }
+
+        .testimonial-card.prev {
+            transform: translateX(-50px);
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-info p {
+            color: var(--cream);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .testimonial-dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        .testimonial-dot:hover {
+            background: var(--gold-light);
+        }
+
+        /* ========== CONTACT ========== */
+        .contact {
+            background: var(--cream);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--coffee-dark);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: var(--white);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(44,24,16,0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: rotate(360deg);
+        }
+
+        .contact-text h4 {
+            color: var(--coffee-dark);
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .contact-text p {
+            color: var(--coffee-medium);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(44,24,16,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E8D5C4;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: var(--coffee-medium);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: var(--white);
+            padding: 0 5px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(201,162,39,0.1);
+        }
+
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--coffee-dark);
+            color: var(--gold);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            background: var(--gold);
+            color: var(--coffee-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,162,39,0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--coffee-dark);
+            color: var(--cream);
+            padding: 80px 5% 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--coffee-light), var(--gold));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            line-height: 1.8;
+            color: rgba(245,230,211,0.8);
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(201,162,39,0.3);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--coffee-dark);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(245,230,211,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(245,230,211,0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
+        }
+
+        /* ========== SCROLL TO TOP ========== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--coffee-dark);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(201,162,39,0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--gold-light);
+        }
+
+        /* ========== LOADING ANIMATION ========== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--coffee-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-cup {
+            width: 60px;
+            height: 45px;
+            border: 4px solid var(--gold);
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            animation: cupShake 1s ease-in-out infinite;
+        }
+
+        .loader-cup::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 5px;
+            width: 15px;
+            height: 20px;
+            border: 4px solid var(--gold);
+            border-left: none;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .loader-steam {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 15px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: steamRise 1.5s ease-in-out infinite;
+        }
+
+        .loader-steam:nth-child(2) {
+            left: 30%;
+            animation-delay: 0.3s;
+        }
+
+        .loader-steam:nth-child(3) {
+            left: 70%;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes cupShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        @keyframes steamRise {
+            0% {
+                transform: translateX(-50%) translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateX(-50%) translateY(-30px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 968px) {
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 200px);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 250px);
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div style="position: relative;">
+            <div class="loader-steam"></div>
+            <div class="loader-steam"></div>
+            <div class="loader-steam"></div>
+            <div class="loader-cup"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">Pingo de Café</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="floating-beans">
+            <div class="bean"></div>
+            <div class="bean"></div>
+            <div class="bean"></div>
+            <div class="bean"></div>
+            <div class="bean"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Pingo de <span>Café</span></h1>
+            <p>Onde cada xícara conta uma história de sabor, aroma e momentos especiais.</p>
+            <a href="#cardapio" class="btn-primary">Conheça Nosso Cardápio</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="sobre">
+        <h2 class="section-title">Nossa História</h2>
+        <p class="section-subtitle">Mais que uma cafeteria, um lugar onde o tempo para para você saborear a vida.</p>
+        <div class="about-container">
+            <div class="about-image" id="aboutImage">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/1200x/cb/42/77/cb427790ad80d335a3c1a5a45704ef24.jpg" alt="Interior da Pingo de Café">
+            </div>
+            <div class="about-text" id="aboutText">
+                <h3>Paixão em Cada Grão</h3>
+                <p>Desde 2015, a Pingo de Café se dedica a oferecer a experiência cafeeira mais autêntica da cidade. Selecionamos grãos de pequenos produtores brasileiros, torrados artesanalmente para extrair o melhor de cada variedade.</p>
+                <p>Nosso ambiente acolhedor foi pensado para ser seu refúgio urbano — seja para uma reunião de negócios, um encontro com amigos ou aquele momento solo com um bom livro.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="8">0</span>
+                        <span class="stat-label">Anos de História</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-label">Variedades</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15">0</span>
+                        <span class="stat-label">Prêmios</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu" id="cardapio">
+        <h2 class="section-title">Nosso Cardápio</h2>
+        <p class="section-subtitle">Delícias preparadas com carinho para tornar seu dia mais especial.</p>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Cappuccino">
+                    <span class="menu-card-badge">Mais Pedido</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Cappuccino Clássico</h3>
+                        <span class="menu-card-price">R$ 14,90</span>
+                    </div>
+                    <p class="menu-card-desc">Espresso duplo com leite vaporizado e espuma cremosa, finalizado com cacau em pó.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Café Gelado">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Cold Brew Especial</h3>
+                        <span class="menu-card-price">R$ 16,90</span>
+                    </div>
+                    <p class="menu-card-desc">Extraído a frio por 18 horas, servido com gelo de café e um toque de baunilha.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://cdn.awsli.com.br/2500x2500/1554/1554596/produto/116161301/850fc2bebf.jpg" alt="Croissant">
+                    <span class="menu-card-badge">Novo</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Croissant de Amêndoas</h3>
+                        <span class="menu-card-price">R$ 12,50</span>
+                    </div>
+                    <p class="menu-card-desc">Massa folhada francesa recheada com creme de amêndoas e coberta de laminas torradas.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://i.pinimg.com/736x/f1/e1/1e/f1e11edb96c64510f1de52a4d3132baa.jpg" alt="Café Filtrado">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Pour Over V60</h3>
+                        <span class="menu-card-price">R$ 18,90</span>
+                    </div>
+                    <p class="menu-card-desc">Método manual que realça as notas florais e frutadas dos nossos grãos especiais.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://i.pinimg.com/736x/c1/31/dc/c131dc43b2e31eefb38ad141a4ffc243.jpg" alt="Tiramisù">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Tiramisù da Casa</h3>
+                        <span class="menu-card-price">R$ 22,90</span>
+                    </div>
+                    <p class="menu-card-desc">Receita italiana autêntica com mascarpone, café espresso e cacau belga.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <!-- SUBSTITUA A IMAGEM AQUI -->
+                    <img src="https://i.pinimg.com/1200x/45/9a/fb/459afbc3f9000c8001ab06e67549b924.jpg" alt="Chá Matcha">
+                    <span class="menu-card-badge">Vegano</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3 class="menu-card-title">Matcha Latte</h3>
+                        <span class="menu-card-price">R$ 15,90</span>
+                    </div>
+                    <p class="menu-card-desc">Matcha cerimonial japonês com leite de aveia e um toque de mel de flor de laranjeira.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title">Galeria</h2>
+        <p class="section-subtitle">Momentos que aquecem o coração.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/1200x/73/08/62/730862479b477de6dcbbb5bc2bfc5672.jpg" alt="Café sendo preparado">
+                <div class="gallery-overlay">
+                    <span>Arte Latte</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/736x/5b/b3/1a/5bb31aca45af48ad955571968d343703.jpg" alt="Grãos de café">
+                <div class="gallery-overlay">
+                    <span>Grãos Selecionados</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/1200x/f2/29/c7/f229c76850b79ab7e0cf583cc7e490a6.jpg" alt="Ambiente">
+                <div class="gallery-overlay">
+                    <span>Nosso Espaço</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/1200x/63/b4/78/63b478c978309d9aea86d83bd53cfa33.jpg" alt="Xícara de café">
+                <div class="gallery-overlay">
+                    <span>Equipe</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- SUBSTITUA A IMAGEM AQUI -->
+                <img src="https://i.pinimg.com/1200x/89/19/3f/89193f00d8652c2dfe17bf8be720557b.jpg" alt="Barista">
+                <div class="gallery-overlay">
+                    <span>Momentos Especiais</span>
+                </div>
+            </div>  
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="depoimentos">
+        <h2 class="section-title">O Que Dizem Nossos Clientes</h2>
+        <p class="section-subtitle">A opinião de quem faz parte da nossa história.</p>
+        <div class="testimonial-slider">
+            <div class="testimonial-card active">
+                <p class="testimonial-quote">"A melhor cafeteria da cidade! O cappuccino é simplesmente divino e o ambiente é perfeito para trabalhar ou relaxar. Volto toda semana!"</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Cliente" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Mariana Silva</h4>
+                        <p>Designer Gráfica</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Descobri a Pingo de Café há dois anos e desde então não consigo mais tomar café em outro lugar. A qualidade é incomparável."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" alt="Cliente" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Ricardo Mendes</h4>
+                        <p>Empreendedor</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"O atendimento é impecável e a variedade de grãos especiais é impressionante. Meu lugar favorito para encontros de negócios."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" alt="Cliente" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Ana Paula Costa</h4>
+                        <p>Advogada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-nav">
+            <button class="testimonial-dot active" onclick="showTestimonial(0)"></button>
+            <button class="testimonial-dot" onclick="showTestimonial(1)"></button>
+            <button class="testimonial-dot" onclick="showTestimonial(2)"></button>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contato">
+        <h2 class="section-title">Visite-nos</h2>
+        <p class="section-subtitle">Estamos ansiosos para recebê-lo.</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informações</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <h4>Endereço</h4>
+                        <p>Rua das Flores, 123 - Centro<br>São Paulo, SP - 01000-000</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-text">
+                        <h4>Telefone</h4>
+                        <p>(11) 3456-7890</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-text">
+                        <h4>E-mail</h4>
+                        <p>pingodecafecontato@pingodecafe.com.br</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div class="contact-text">
+                        <h4>Horário</h4>
+                        <p>Seg a Sex: 7h - 21h<br>Sáb e Dom: 8h - 22h</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');">
+                <div class="form-group">
+                    <input type="text" id="nome" placeholder=" " required>
+                    <label for="nome">Seu Nome</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder=" " required>
+                    <label for="email">Seu E-mail</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="mensagem" placeholder=" " required></textarea>
+                    <label for="mensagem">Sua Mensagem</label>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>Pingo de Café</h2>
+                <p>Desde 2015 levando o melhor do café especial para você. Cada xícara é uma experiência única de sabor, aroma e afeto.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="Twitter">🐦</a>
+                    <a href="#" class="social-link" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Serviços</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Café para Eventos</a></li>
+                    <li><a href="#">Cursos de Barista</a></li>
+                    <li><a href="#">Venda de Grãos</a></li>
+                    <li><a href="#">Franquias</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2025 Pingo de Café. Todos os direitos reservados. Feito com <span>❤</span> e muito café.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate stats numbers
+                    if (entry.target.querySelector('.stat-number')) {
+                        entry.target.querySelectorAll('.stat-number').forEach(stat => {
+                            const target = parseInt(stat.getAttribute('data-target'));
+                            animateNumber(stat, target);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.about-image, .about-text, .menu-card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Number animation
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target > 100 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function showTestimonial(index) {
+            testimonials.forEach((t, i) => {
+                t.classList.remove('active', 'prev');
+                if (i === index) {
+                    t.classList.add('active');
+                } else if (i < index) {
+                    t.classList.add('prev');
+                }
+            });
+            
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+            
+            currentTestimonial = index;
+        }
+
+        // Auto-slide testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+        });
+
+        // Menu card stagger animation
+        const menuCards = document.querySelectorAll('.menu-card');
+        menuCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Gallery item stagger animation
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
